@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IRETI Herencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --mg:#E2006A;
+  --am:#F0BE00;
+  --cr:#F8F3EC;
+  --vi:#6B1C3E;
+  --ne:#141414;
+  --bl:#FFFFFF;
+  --gris:#888;
+  --ff-d:'Cormorant Garamond',Georgia,serif;
+  --ff-b:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-b);background:var(--cr);color:var(--ne);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+.ann{background:var(--ne);color:var(--bl);text-align:center;padding:10px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.ann span{color:var(--am)}
+
+nav{position:sticky;top:0;z-index:200;background:var(--cr);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;border-bottom:1px solid rgba(0,0,0,.06)}
+.nav-brand{display:flex;flex-direction:column;line-height:1}
+.nav-brand b{font-family:var(--ff-d);font-size:2rem;font-weight:700;color:var(--mg);letter-spacing:-.02em}
+.nav-brand small{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--vi)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--mg)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-right a{font-size:.72rem;letter-spacing:.06em}
+.nav-cart{background:var(--mg);color:var(--bl)!important;padding:9px 22px;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+.nav-cart:hover{background:var(--vi)}
+
+/* HERO — video fullscreen */
+.hero{position:relative;height:calc(100vh - 106px);min-height:560px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(140deg,rgba(226,0,106,.35) 0%,rgba(20,20,20,.6) 100%);z-index:1}
+.hero-copy{position:relative;z-index:2;text-align:center;color:var(--bl);padding:0 24px;display:flex;flex-direction:column;align-items:center}
+.pill{display:inline-block;background:var(--am);color:var(--ne);font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;margin-bottom:18px}
+.hero-copy h1{font-family:var(--ff-d);font-size:clamp(3.5rem,7vw,6.5rem);font-weight:300;line-height:1.05;margin-bottom:20px}
+.hero-copy h1 em{font-style:italic;font-weight:600;color:var(--am)}
+.hero-copy p{font-size:.87rem;line-height:1.75;opacity:.82;max-width:480px;margin-bottom:30px}
+.btn-w{display:inline-block;border:1.5px solid var(--bl);color:var(--bl);padding:13px 32px;font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;transition:all .25s;margin-right:10px}
+.btn-w:hover{background:var(--bl);color:var(--mg)}
+.btn-mg{background:var(--mg);border-color:var(--mg);color:var(--bl)}
+.btn-mg:hover{background:var(--am);border-color:var(--am);color:var(--ne)}
+/* hero-side ya no se usa pero se mantiene oculto por si acaso */
+.hero-side{display:none}
+
+/* STRIP */
+.strip{background:var(--mg);display:flex;justify-content:center;gap:72px;padding:16px 40px}
+.si{display:flex;align-items:center;gap:10px;color:var(--bl)}
+.si svg{opacity:.75;flex-shrink:0}
+.si span{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+
+/* SECTIONS */
+section{padding:88px 48px}
+.sh{text-align:center;margin-bottom:52px}
+.sh-tag{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mg);font-weight:600;margin-bottom:10px}
+.sh h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3rem);font-weight:300}
+.sh h2 em{font-style:italic;font-weight:600}
+
+/* COLECCIONES */
+.sec-col{background:var(--bl)}
+.col-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;height:420px}
+.cc{position:relative;overflow:hidden;cursor:pointer;display:block}
+.cc img{transition:transform .7s ease;width:100%;height:100%;object-fit:cover}
+.cc:hover img{transform:scale(1.07)}
+.cc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.75) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.cc-ov h3{font-family:var(--ff-d);font-size:1.5rem;font-weight:600;color:var(--bl);margin-bottom:5px}
+.cc-lnk{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--am);font-weight:600}
+
+/* PRODUCTOS */
+.sec-prod{background:var(--cr)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:var(--bl);position:relative;transition:box-shadow .3s}
+.pc:hover{box-shadow:0 16px 48px rgba(226,0,106,.12)}
+.pc-img{position:relative;aspect-ratio:3/4;overflow:hidden}
+.pc-img img{transition:transform .6s ease}
+.pc:hover .pc-img img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;font-size:.57rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px}
+.b-mg{background:var(--mg);color:var(--bl)}
+.b-am{background:var(--am);color:var(--ne)}
+.b-vi{background:var(--vi);color:var(--bl)}
+.add-btn{position:absolute;bottom:0;left:0;right:0;background:var(--ne);color:var(--bl);text-align:center;padding:13px;font-size:.67rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);cursor:pointer;border:none}
+.pc:hover .add-btn{transform:translateY(0)}
+.pc-info{padding:15px 17px 20px}
+.po{font-size:.59rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mg);font-weight:600;margin-bottom:4px}
+.pc-info h4{font-family:var(--ff-d);font-size:1.05rem;font-weight:600;margin-bottom:5px;line-height:1.2}
+.pd{font-size:.75rem;color:var(--gris);line-height:1.55;margin-bottom:9px}
+.pp{font-family:var(--ff-d);font-size:1.05rem;font-weight:600;color:var(--vi)}
+
+/* HISTORIA */
+.sec-hist{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.hist-img{position:relative;overflow:hidden}
+.hist-img img{position:absolute;inset:0}
+.hist-txt{background:var(--ne);padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+.htag{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--am);font-weight:600;margin-bottom:16px}
+.hist-txt h2{font-family:var(--ff-d);font-size:clamp(1.9rem,3vw,2.8rem);font-weight:300;color:var(--bl);line-height:1.15;margin-bottom:22px}
+.hist-txt h2 em{font-style:italic;font-weight:600;color:var(--am)}
+.hist-txt p{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.65);margin-bottom:14px}
+.hquote{border-left:2px solid var(--am);padding-left:20px;margin:20px 0;font-family:var(--ff-d);font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.55)}
+.btn-am{display:inline-block;background:var(--am);color:var(--ne);padding:14px 36px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:18px;transition:all .25s}
+.btn-am:hover{background:var(--mg);color:var(--bl)}
+
+/* IMPACTO */
+.sec-imp{background:var(--mg)}
+.sec-imp .sh-tag{color:var(--am)}
+.sec-imp .sh h2{color:var(--bl)}
+.imp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.2);margin-top:52px}
+.ii{background:var(--mg);padding:44px 32px;text-align:center;transition:background .25s}
+.ii:hover{background:var(--vi)}
+.in{font-family:var(--ff-d);font-size:3rem;font-weight:700;color:var(--am);line-height:1;margin-bottom:12px}
+.ii p{font-size:.77rem;line-height:1.6;color:rgba(255,255,255,.72)}
+
+/* TRAZABILIDAD */
+.sec-traz{padding:0;display:grid;grid-template-columns:1fr 1fr}
+.tg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;min-height:580px}
+.tg>div{position:relative;overflow:hidden}
+.tg>div:first-child{grid-row:1/3}
+.tt{padding:80px 72px;background:var(--cr);display:flex;flex-direction:column;justify-content:center}
+.ttag{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mg);font-weight:600;margin-bottom:14px}
+.tt h2{font-family:var(--ff-d);font-size:clamp(1.8rem,2.8vw,2.6rem);font-weight:300;line-height:1.2;margin-bottom:20px}
+.tt h2 em{font-style:italic;font-weight:600;color:var(--vi)}
+.tt p{font-size:.87rem;line-height:1.8;color:var(--gris);margin-bottom:12px}
+.tart{display:flex;align-items:center;gap:16px;margin:26px 0;padding:18px 20px;background:var(--bl);border-left:3px solid var(--mg)}
+.tav{width:50px;height:50px;border-radius:50%;background:var(--mg);display:flex;align-items:center;justify-content:center;font-family:var(--ff-d);font-size:1.2rem;font-weight:700;color:var(--bl);flex-shrink:0}
+.tai b{display:block;font-size:.82rem;font-weight:600;margin-bottom:2px}
+.tai span{font-size:.71rem;color:var(--gris)}
+.btn-dk{display:inline-block;background:var(--ne);color:var(--bl);padding:14px 36px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:all .25s;margin-top:8px}
+.btn-dk:hover{background:var(--mg)}
+
+/* TESTIMONIOS */
+.sec-test{background:var(--bl)}
+.tg3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.tc{padding:36px 30px;border:1px solid rgba(0,0,0,.07);position:relative;transition:border-color .25s,box-shadow .25s}
+.tc:hover{border-color:var(--mg);box-shadow:0 8px 32px rgba(226,0,106,.08)}
+.tc::before{content:'"';font-family:var(--ff-d);font-size:6rem;font-weight:700;color:var(--mg);line-height:1;opacity:.1;position:absolute;top:14px;left:22px}
+.tstars{color:var(--am);font-size:.9rem;margin-bottom:15px;letter-spacing:2px}
+.tc blockquote{font-family:var(--ff-d);font-size:1rem;font-style:italic;line-height:1.75;margin-bottom:20px}
+.tautor{font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mg);font-weight:600}
+
+/* NEWSLETTER */
+.sec-nl{background:var(--ne);text-align:center}
+.sec-nl h2{font-family:var(--ff-d);font-size:clamp(2rem,3vw,2.8rem);font-weight:300;color:var(--bl);margin-bottom:10px}
+.sec-nl h2 em{font-style:italic;font-weight:600;color:var(--am)}
+.sec-nl p{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:36px}
+.nlf{display:flex;justify-content:center;max-width:500px;margin:0 auto}
+.nlf input{flex:1;padding:15px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--bl);font-family:var(--ff-b);font-size:.85rem;outline:none;transition:border-color .2s}
+.nlf input::placeholder{color:rgba(255,255,255,.28)}
+.nlf input:focus{border-color:var(--am)}
+.nlf button{background:var(--am);color:var(--ne);padding:15px 28px;font-family:var(--ff-b);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s}
+.nlf button:hover{background:var(--mg);color:var(--bl)}
+
+/* FOOTER */
+footer{background:#0D0D0D;padding:72px 48px 28px;color:rgba(255,255,255,.45)}
+.fg{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+.fb b{font-family:var(--ff-d);font-size:2.2rem;font-weight:700;color:var(--mg);display:block;line-height:1}
+.fb small{font-size:.52rem;letter-spacing:.38em;text-transform:uppercase;color:var(--am);display:block;margin-bottom:18px}
+.fb p{font-size:.79rem;line-height:1.8;margin-bottom:26px}
+.soc{display:flex;gap:10px}
+.soc a{width:34px;height:34px;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:700;color:rgba(255,255,255,.45);transition:all .2s}
+.soc a:hover{background:var(--mg);border-color:var(--mg);color:var(--bl)}
+.fc h4{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bl);font-weight:600;margin-bottom:18px}
+.fc ul{display:flex;flex-direction:column;gap:10px}
+.fc a{font-size:.79rem;color:rgba(255,255,255,.42);transition:color .2s}
+.fc a:hover{color:var(--am)}
+.fbot{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;display:flex;justify-content:space-between;font-size:.71rem}
+.fbot span{color:var(--mg)}
+
+@media(max-width:1100px){.pg{grid-template-columns:repeat(2,1fr)}.imp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .hero{grid-template-columns:1fr;height:auto}.hero-main{height:80vw}.hero-side{display:none}
+  .col-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.cc:first-child{grid-row:auto;grid-column:span 2}
+  .sec-hist{grid-template-columns:1fr}.hist-img{height:360px;position:relative}
+  .sec-traz{grid-template-columns:1fr}.tg{min-height:300px}
+  .tg3{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  .strip{gap:28px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  section{padding:64px 20px}
+  .hist-txt,.tt{padding:60px 24px}
+  .pg{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .nlf{flex-direction:column}
+  .fbot{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="ann">Envío gratis en compras +$1,200 &nbsp;·&nbsp; <span>Hecho a mano</span> por artesanos mexicanos</div>
+
+<nav>
+  <a href="#" class="nav-brand"><b>ireti</b><small>herencia</small></a>
+  <ul class="nav-links">
+    <li><a href="#ropa">Ropa</a></li>
+    <li><a href="#textiles">Textiles</a></li>
+    <li><a href="#artesanias">Artesanías</a></li>
+    <li><a href="#historia">Nuestra Historia</a></li>
+    <li><a href="#artesanos">Conoce al Artesano</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#">Buscar</a>
+    <a href="#">Ingresar</a>
+    <a href="#" class="nav-cart">Carrito (0)</a>
+  </div>
+</nav>
+
+<!-- HERO VIDEO -->
+<section class="hero">
+  <!-- Reemplaza el src con la URL de tu video (.mp4 recomendado) -->
+  <video class="hero-video" autoplay muted loop playsinline
+         src="ireti 2.MP4"
+         
+  <div class="hero-ov"></div>
+  <div class="hero-copy">
+    <span class="pill">✦ Nueva Colección 2025</span>
+    <h1>Ireti <em>Herencia</em></h1>
+    <p>Ropa y artesanías creadas con comunidades indígenas mexicanas. Tradición que se puede vestir.</p>
+    <div>
+      <a href="#productos" class="btn-w btn-mg">Comprar Ahora</a>
+      <a href="#historia" class="btn-w">Nuestra Historia</a>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>Hecho a mano</span></div>
+  <div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Pago justo al artesano</span></div>
+  <div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Cada pieza es única</span></div>
+  <div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg><span>Comercio justo certificado</span></div>
+</div>
+
+<!-- COLECCIONES -->
+<section class="sec-col" id="colecciones">
+  <div class="sh"><p class="sh-tag">Explora</p><h2>Nuestras <em>Colecciones</em></h2></div>
+  <div class="col-grid">
+
+    <!-- Textiles — tarjeta grande -->
+    <a href="#textiles" class="cc">
+      <img src="textiles.jpg" alt="Textiles artesanales"/>
+      <div class="cc-ov">
+        <h3>Textiles</h3>
+        <p style="font-size:.7rem;color:rgba(255,255,255,.75);margin-bottom:8px">Rebozos, caminos de mesa, manteles y tapetes tejidos en telar de cintura y pedal.</p>
+        <span class="cc-lnk">Ver colección →</span>
+      </div>
+    </a>
+
+    <!-- Ropa -->
+    <a href="#ropa" class="cc">
+      <img src="ropa.jpg" alt="Ropa bordada"/>
+      <div class="cc-ov">
+        <h3>Ropa</h3>
+        <p style="font-size:.7rem;color:rgba(255,255,255,.75);margin-bottom:8px">Blusas, huipiles, vestidos y rebozos bordados a mano por artesanas de Oaxaca y Chiapas.</p>
+        <span class="cc-lnk">Ver colección →</span>
+      </div>
+    </a>
+
+    <!-- Artesanías -->
+    <a href="#artesanias" class="cc">
+      <img src="artesanias.jpg" alt="Artesanías mexicanas"/>
+      <div class="cc-ov">
+        <h3>Artesanías</h3>
+        <p style="font-size:.7rem;color:rgba(255,255,255,.75);margin-bottom:8px">Cerámica talavera, figuras de barro negro, joyería de chaquira y objetos decorativos únicos.</p>
+        <span class="cc-lnk">Ver colección →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- TEXTILES -->
+<section class="sec-prod" id="textiles">
+  <div class="sh"><p class="sh-tag">✦ Colección Textiles</p><h2>Tejidos con <em>alma y tradición</em></h2></div>
+  <div class="pg">
+
+    <div class="pc">
+      <div class="pc-img"><img src="azul.jpg" alt="Rebozo tejido"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Rosa · Tenancingo</p><h4>Camino de cama</h4><p class="pd">Set de camino de cama con bordado floral artesanal.</p><span class="pp">$1,100 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="tucan.jpg" alt="Camino de mesa"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Cooperativa Telar Vivo · Oaxaca</p><h4>Camino de Mesa</h4><p class="pd">Tejido en telar de pedal, lana virgen de Oaxaca. 80 × 30 cm.</p><span class="pp">$890 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="manteles para platos.jpg" alt="Mantel bordado"/><span class="badge b-vi">Comercio Justo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Familia Torres · Michoacán</p><h4>Manteles para platos</h4><p class="pd">Mantel tejido estilo sarape. Color, resistencia y tradición en tu mesa.</p><span class="pp">$750 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="flores.jpg" alt="Camino de mesa"/><span class="badge b-mg">Nuevo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Artesanos Otomíes · Hidalgo</p><h4>Camino de mesa negro</h4><p class="pd">Camino de mesa negro con llamativos bordados artesanales de aves y flores.</p><span class="pp">$790 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="rebozo.jpg" alt="Rebozo seda"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Don Felipe · Santa María del Río</p><h4>Rebozo de colores</h4><p class="pd">Tejido en telar de cintura con flecos anudados a mano. 220 cm de largo.</p><span class="pp">$950 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="color.jpg" alt="Tapiz"/><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Cooperativa Amuzgo · Guerrero</p><h4>Tapiz Multicolor</h4><p class="pd">Tapiz Tenango bordado 100% a mano. Una explosión de color para tu pared.</p><span class="pp">$680 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="cortinas.jpg" alt="Cortinas"/><span class="badge b-mg">Nuevo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Marta · Teotitlán del Valle</p><h4>Cortinas de diferentes diseños</h4><p class="pd">Cortinas traslúcidas artesanal. Ambiente bohemio y cálido.</p><span class="pp">$950 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="fundas de almohada.jpg" alt="Cojín bordado"/><span class="badge b-vi">Comercio Justo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Colectivo Bordadoras · Chiapas</p><h4>Set de cuatro fundas de almohada</h4><p class="pd">Fundas de cojín con brocados étnicos hechos a mano. 45 × 45 cm.</p><span class="pp">1,400 MXN</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROPA -->
+<section class="sec-prod" id="ropa" style="background:var(--bl)">
+  <div class="sh"><p class="sh-tag">✦ Colección Ropa</p><h2>Moda con <em>raíces mexicanas</em></h2></div>
+  <div class="pg">
+
+    <div class="pc">
+      <div class="pc-img"><img src="1.jpg" alt="Blusa bordada"/><span class="badge b-mg">Nuevo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ María · Oaxaca</p><h4>Blusa Flores del Valle</h4><p class="pd">Bordado a mano sobre manta de algodón. Motivos florales zapotecos.</p><span class="pp">$400 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="2.jpg" alt="Vestido"/><span class="badge b-vi">Comercio Justo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Lupita · Guerrero</p><h4>Vestido con toques rojos</h4><p class="pd">Tejido con algodón orgánico. Colores rojos.</p><span class="pp">$1,900 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="8.jpg" alt="Guayabera"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Concepción · San Antonino</p><h4></h4><p class="pd">Guayabera blanca de lino con elegantes franjas de bordado floral multicolor a mano..</p><span class="pp">$980 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="5.jpg" alt="Vestido Huipil"/><span class="badge b-mg">Nuevo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Guadalupe · Jalisco</p><h4>Vestido Huipil</h4><p class="pd">Vestido huipil blanco con intenso bordado artesanal rojo de patrones simétricos tradicionales..</p><span class="pp">$1,200 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="9.jpg" alt="Camisa beige"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Dolores · Tehuantepec</p><h4>Camisa</h4><p class="pd">Camisa beige con moderno y colorido bordado artesanal de patrones geométricos y sombreros.</p><span class="pp">$1,500 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="10.jpg" alt="Camisa bordada hombre"/><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Artesanos Mazahuas · Edomex</p><h4>Camisa beige</h4><p class="pd">Camisa beige de manga larga con clásico y detallado bordado artesanal en punto de cruz rojo.</p><span class="pp">$900 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="7.jpg" alt="Camisa"/><span class="badge b-vi">Comercio Justo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Rebeca · San Juan del Río</p><h4>Camisa con detalles azules</h4><p class="pd">Camisa de manta blanca para hombre con pulcro bordado artesanal en hilo azul.</p><span class="pp">$1,890 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="6.jpg" alt="Huipil"/><span class="badge b-mg">Nuevo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Ana Luisa · Tlacolula</p><h4>Huipil Aves de Colores</h4><p class="pd">Huipil blanco de manta rústica con simpáticos bordados artesanales de aves en colores neón.</p><span class="pp">$1,180 MXN</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ARTESANÍAS -->
+<section class="sec-prod" id="artesanias">
+  <div class="sh"><p class="sh-tag">✦ Colección Artesanías</p><h2>Objetos con <em>historia y significado</em></h2></div>
+  <div class="pg">
+
+    <div class="pc">
+      <div class="pc-img"><img src="talavera.jpg" alt="Talavera"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Don Ernesto · Puebla</p><h4>Jarra Talavera Azul Real</h4><p class="pd">Cerámica pintada a mano. Diseño exclusivo y certificado artesanal.</p><span class="pp">$890 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="bolsa.jpg"Bolsa chaquira"/><span class="badge b-mg">Nuevo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Elena · Chiapas</p><h4>Bolsa Chaquira Nocturna</h4><p class="pd">Bordada con chaquira en diseño maya. 120 horas de trabajo a mano.</p><span class="pp">$1,000 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="velas.jpg" alt="Vela copal"/><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Familia Sánchez · Michoacán</p><h4>Vela Ritual Copal</h4><p class="pd">Cera de abeja natural con esencias de copal. Moldeada a mano.</p><span class="pp">$50 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="aretes.jpg" alt="Aretes huichol"/><span class="badge b-mg">Nuevo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Artesanas Wixáritari · Jalisco</p><h4>Aretes Peyote Flores</h4><p class="pd">Chaquira tejida a mano. Simbología sagrada wixáritari.</p><span class="pp">$450 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="florero.jpg" alt="Barro negro"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Familia Nieto · San Bartolo Coyotepec</p><h4>Florero Barro Negro</h4><p class="pd">Torneado y pulido a mano. Técnica zapoteca ancestral de más de 2,000 años.</p><span class="pp">$1,100 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="alebrije.jpg" alt="Alebrijes"/><span class="badge b-vi">Comercio Justo</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Don Jacobo · San Martín Tilcajete</p><h4>Alebrije Jaguar Policromado</h4><p class="pd">Madera de copal tallada y pintada a mano con pinceles de pelo de gato.</p><span class="pp">$2,400 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="canasta.jpg" alt="Canasta palma"/><span class="badge b-am">Artesanal</span><button class="add-btn">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Cooperativa Palma Real · Guerrero</p><h4>Canasta Palma Tejida</h4><p class="pd">Tejida con palma real de la Costa Chica. Diseño geométrico natural.</p><span class="pp">$120 MXN</span></div>
+    </div>
+
+    <div class="pc">
+      <div class="pc-img"><img src="collar.jpg">Agregar al carrito</button></div>
+      <div class="pc-info"><p class="po">✦ Miguel · Taxco</p><h4>Collar Plata Filigrana</h4><p class="pd">Plata .925 trabajada en filigrana. Técnica prehispánica adaptada al diseño contemporáneo.</p><span class="pp">$1,750 MXN</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="sec-hist" id="historia">
+  <div class="hist-img"><img src="mexico.jpg" alt="Artesana tejiendo"/></div>
+  <div class="hist-txt">
+    <p class="htag">Nuestra Historia</p>
+    <h2>Herencia que se teje <em>generación tras generación</em></h2>
+    <p>IRETI nace de la convicción de que la cultura mexicana merece un espacio digno en el mundo contemporáneo. La palabra <em style="font-style:italic;color:rgba(255,255,255,.85)">"ireti"</em> significa <em style="font-style:italic;color:rgba(255,255,255,.85)">"heredar"</em> en lengua purépecha.</p>
+    <div class="hquote">Cada pieza es un acto de preservación cultural.</div>
+    <p>Trabajamos directamente con comunidades artesanas indígenas de Oaxaca, Chiapas, Guerrero, Michoacán y Puebla, asegurando pagos justos y visibilidad real para quienes crean.</p>
+    <a href="#artesanos" class="btn-am">Conoce a los Artesanos</a>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section class="sec-imp">
+  <div class="sh"><p class="sh-tag">Impacto Real</p><h2>Cada compra <em>transforma vidas</em></h2></div>
+  <div class="imp-grid">
+    <div class="ii"><div class="in">+300</div><p>Artesanos colaborando con IRETI en todo México</p></div>
+    <div class="ii"><div class="in">18</div><p>Comunidades indígenas representadas en nuestra colección</p></div>
+    <div class="ii"><div class="in">100%</div><p>Pagos directos y justos sin intermediarios</p></div>
+    <div class="ii"><div class="in">0</div><p>Producción en serie — cada pieza es única y hecha a mano</p></div>
+  </div>
+</section>
+
+<!-- TRAZABILIDAD -->
+<section class="sec-traz" id="artesanos">
+  <div class="tg">
+    <div><img src="art.jpg" alt="Artesano"/></div>
+    <div><img src="ast.jpg" alt="Bordado detalle"/></div>
+    <div><img src="asd.jpg" alt="Telar"/></div>
+  </div>
+  <div class="tt">
+    <p class="ttag">Trazabilidad Total</p>
+    <h2>Cada pieza tiene <em>nombre y apellido</em></h2>
+    <p>Todas nuestras piezas incluyen una tarjeta firmada por el artesano que la creó, con su nombre, comunidad y la historia detrás de la técnica utilizada.</p>
+    <div class="tart">
+      <div class="tav">M</div>
+      <div class="tai"><b>María Jiménez García</b><span>San Marcos Tlapazola, Oaxaca · Bordado a mano</span></div>
+    </div>
+    <p>Escanea el código en la etiqueta de tu producto y conoce en video a la persona que lo hizo: su taller, su familia, su mundo.</p>
+    <a href="#" class="btn-dk">Conoce a Nuestros Artesanos</a>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="sec-test">
+  <div class="sh"><p class="sh-tag">Comunidad IRETI</p><h2>Lo que dicen <em>nuestros clientes</em></h2></div>
+  <div class="tg3">
+    <div class="tc"><div class="tstars">★★★★★</div><blockquote>"Compré un huipil para mi hija y fue como darle un pedazo de México. La calidad del bordado es impresionante y la tarjeta de la artesana nos llegó al corazón."</blockquote><p class="tautor">— Claudia R. · Ciudad de México</p></div>
+    <div class="tc"><div class="tstars">★★★★★</div><blockquote>"Vivo en España y cada vez que visito México traigo piezas de IRETI. La gente aquí no puede creer la belleza y el trabajo detrás de cada artesanía."</blockquote><p class="tautor">— Andrés P. · Barcelona</p></div>
+    <div class="tc"><div class="tstars">★★★★★</div><blockquote>"La jarra talavera es una obra de arte. Me encanta saber exactamente quién la hizo y de dónde viene. Eso es lo que hace diferente a IRETI."</blockquote><p class="tautor">— Fernanda L. · Monterrey</p></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<!-- NEWSLETTER con registro -->
+<section class="sec-nl">
+  <h2>Sé la primera <em>en saberlo</em></h2>
+  <p>Nuevas colecciones, historias de artesanos y lanzamientos exclusivos.</p>
+  <div id="nl-form-wrap">
+    <div class="nlf" style="flex-direction:column;gap:10px;max-width:420px">
+      <input id="nl-nombre" type="text" placeholder="Nombre completo" style="padding:14px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#F0BE00'" onblur="this.style.borderColor='rgba(255,255,255,.2)'"/>
+      <input id="nl-email" type="email" placeholder="Correo electrónico" style="padding:14px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#F0BE00'" onblur="this.style.borderColor='rgba(255,255,255,.2)'"/>
+      <input id="nl-pass" type="password" placeholder="Crea una contraseña (mín. 6 caracteres)" style="padding:14px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#F0BE00'" onblur="this.style.borderColor='rgba(255,255,255,.2)'"/>
+      <p id="nl-error" style="color:#F0BE00;font-size:.75rem;display:none;text-align:center"></p>
+      <button onclick="registrarDesdeNewsletter()" style="background:#E2006A;color:#fff;border:none;padding:15px 28px;font-family:'Jost',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;width:100%;transition:background .2s" onmouseover="this.style.background='#6B1C3E'" onmouseout="this.style.background='#E2006A'">Crear Cuenta y Suscribirse</button>
+      <p style="font-size:.72rem;color:rgba(255,255,255,.4);text-align:center">¿Ya tienes cuenta? <a href="#" onclick="abrirModal('modal-registro');mostrarLogin();return false" style="color:#F0BE00;font-weight:600">Inicia sesión</a></p>
+    </div>
+  </div>
+  <div id="nl-exito" style="display:none;text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:12px">✦</div>
+    <p id="nl-exito-msg" style="font-size:1rem;color:rgba(255,255,255,.85);line-height:1.6"></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div class="fb">
+      <b>ireti</b><small>herencia</small>
+      <p>Conectamos la riqueza cultural de los pueblos indígenas de México con el mundo. Tradición, diseño contemporáneo y comercio justo en cada pieza.</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/iretiherencia" target="_blank" title="Instagram @iretiherencia">IG</a>
+        
+      </div>
+      <p style="font-size:.65rem;color:rgba(255,255,255,.3);margin-top:10px;letter-spacing:.05em">@iretiherencia</p>
+    </div>
+    <div class="fc"><h4>Tienda</h4><ul>
+      <li><a href="#ropa">Ropa</a></li>
+      <li><a href="#textiles">Textiles</a></li>
+      <li><a href="#artesanias">Artesanías</a></li>
+      <li><a href="#colecciones">Colecciones</a></li>
+    </ul></div>
+    <div class="fc"><h4>Nosotros</h4><ul>
+      <li><a href="#historia">Nuestra Historia</a></li>
+      <li><a href="#artesanos">Conoce al Artesano</a></li>
+      <li><a href="#historia">Impacto Social</a></li>
+      <li><a href="#artesanos">Trazabilidad</a></li>
+    </ul></div>
+    <div class="fc"><h4>Ayuda</h4><ul>
+      <li><a href="#" onclick="toast('Próximamente: Preguntas frecuentes');return false">Preguntas Frecuentes</a></li>
+      <li><a href="#" onclick="toast('Próximamente: Envíos y devoluciones');return false">Envíos y Devoluciones</a></li>
+      <li><a href="#" onclick="toast('Próximamente: Guía de tallas');return false">Guía de Tallas</a></li>
+      <li><a href="#" onclick="abrirModal('modal-registro');mostrarRegistro();return false">Mi Cuenta</a></li>
+    </ul></div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 <span>IRETI Herencia</span> — Todos los derechos reservados.</p>
+    <p>Hecho con amor para preservar la herencia indígena de México</p>
+  </div>
+</footer>
+
+
+<!-- MODAL PRODUCTO -->
+<div id="modal-prod" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);align-items:center;justify-content:center">
+  <div style="background:#fff;max-width:800px;width:94%;display:grid;grid-template-columns:1fr 1fr;max-height:92vh;overflow-y:auto;position:relative">
+    <button onclick="cerrarModal('modal-prod')" style="position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#141414;z-index:2">✕</button>
+    <div style="aspect-ratio:3/4;overflow:hidden">
+      <img id="mp-img" src="" alt="" style="width:100%;height:100%;object-fit:cover"/>
+    </div>
+    <div style="padding:36px 30px;display:flex;flex-direction:column;justify-content:center">
+      <p id="mp-origen" style="font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#E2006A;font-weight:600;margin-bottom:8px"></p>
+      <h2 id="mp-nombre" style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:10px;line-height:1.2"></h2>
+      <p id="mp-desc" style="font-size:.85rem;line-height:1.7;color:#666;margin-bottom:18px"></p>
+      <p id="mp-precio" style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#6B1C3E;margin-bottom:24px"></p>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <label style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600">Cantidad</label>
+        <div style="display:flex;align-items:center;border:1px solid #ddd">
+          <button onclick="cambiarCantidad(-1)" style="width:36px;height:36px;background:none;border:none;font-size:1.1rem;cursor:pointer">−</button>
+          <span id="mp-cant" style="width:36px;text-align:center;font-weight:600">1</span>
+          <button onclick="cambiarCantidad(1)" style="width:36px;height:36px;background:none;border:none;font-size:1.1rem;cursor:pointer">+</button>
+        </div>
+      </div>
+      <button onclick="agregarAlCarrito()" style="background:#E2006A;color:#fff;border:none;padding:15px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s;width:100%;margin-bottom:10px" onmouseover="this.style.background='#6B1C3E'" onmouseout="this.style.background='#E2006A'">Agregar al carrito</button>
+      <p style="font-size:.7rem;color:#888;text-align:center">✦ Hecho a mano · Comercio justo · Envío gratis +$1,200</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CARRITO -->
+<div id="modal-carrito" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);align-items:flex-start;justify-content:flex-end">
+  <div style="background:#fff;width:min(420px,100%);height:100vh;overflow-y:auto;padding:32px 28px;position:relative">
+    <button onclick="cerrarModal('modal-carrito')" style="position:absolute;top:18px;right:20px;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:24px">Tu Carrito</h2>
+    <div id="carrito-items" style="display:flex;flex-direction:column;gap:18px;margin-bottom:28px"></div>
+    <div id="carrito-vacio" style="text-align:center;color:#888;padding:40px 0;font-size:.9rem">Tu carrito está vacío</div>
+    <div id="carrito-total-wrap" style="display:none;border-top:1px solid #eee;padding-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <span style="font-weight:600;letter-spacing:.05em">Total</span>
+        <span id="carrito-total" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#6B1C3E"></span>
+      </div>
+      <button style="background:#E2006A;color:#fff;border:none;padding:15px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;width:100%;margin-bottom:10px" onmouseover="this.style.background='#6B1C3E'" onmouseout="this.style.background='#E2006A'">Proceder al Pago</button>
+      <button onclick="cerrarModal('modal-carrito')" style="background:none;border:1.5px solid #ddd;padding:13px;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;width:100%">Seguir Comprando</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REGISTRO -->
+<div id="modal-registro" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);align-items:center;justify-content:center">
+  <div style="background:#fff;max-width:460px;width:94%;padding:48px 40px;position:relative">
+    <button onclick="cerrarModal('modal-registro')" style="position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
+    <div id="reg-form-wrap">
+      <p style="font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:#E2006A;font-weight:700;margin-bottom:10px">Bienvenida a IRETI</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;margin-bottom:8px">Crea tu cuenta</h2>
+      <p style="font-size:.82rem;color:#888;margin-bottom:28px">Accede a descuentos exclusivos, historial de pedidos y más.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <input id="reg-nombre" type="text" placeholder="Nombre completo" style="padding:13px 16px;border:1.5px solid #ddd;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#E2006A'" onblur="this.style.borderColor='#ddd'"/>
+        <input id="reg-email" type="email" placeholder="Correo electrónico" style="padding:13px 16px;border:1.5px solid #ddd;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#E2006A'" onblur="this.style.borderColor='#ddd'"/>
+        <input id="reg-pass" type="password" placeholder="Contraseña" style="padding:13px 16px;border:1.5px solid #ddd;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#E2006A'" onblur="this.style.borderColor='#ddd'"/>
+        <p id="reg-error" style="color:#E2006A;font-size:.75rem;display:none"></p>
+        <button onclick="registrarse()" style="background:#E2006A;color:#fff;border:none;padding:15px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:4px" onmouseover="this.style.background='#6B1C3E'" onmouseout="this.style.background='#E2006A'">Crear Cuenta</button>
+      </div>
+      <p style="font-size:.75rem;color:#888;text-align:center;margin-top:18px">¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin()" style="color:#E2006A;font-weight:600">Inicia sesión</a></p>
+    </div>
+    <div id="reg-login-wrap" style="display:none">
+      <p style="font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:#E2006A;font-weight:700;margin-bottom:10px">Bienvenida de vuelta</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;margin-bottom:8px">Inicia sesión</h2>
+      <p style="font-size:.82rem;color:#888;margin-bottom:28px">Accede a tu cuenta IRETI.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <input id="log-email" type="email" placeholder="Correo electrónico" style="padding:13px 16px;border:1.5px solid #ddd;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#E2006A'" onblur="this.style.borderColor='#ddd'"/>
+        <input id="log-pass" type="password" placeholder="Contraseña" style="padding:13px 16px;border:1.5px solid #ddd;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%" onfocus="this.style.borderColor='#E2006A'" onblur="this.style.borderColor='#ddd'"/>
+        <p id="log-error" style="color:#E2006A;font-size:.75rem;display:none"></p>
+        <button onclick="iniciarSesion()" style="background:#E2006A;color:#fff;border:none;padding:15px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:4px" onmouseover="this.style.background='#6B1C3E'" onmouseout="this.style.background='#E2006A'">Ingresar</button>
+      </div>
+      <p style="font-size:.75rem;color:#888;text-align:center;margin-top:18px">¿No tienes cuenta? <a href="#" onclick="mostrarRegistro()" style="color:#E2006A;font-weight:600">Regístrate</a></p>
+    </div>
+    <div id="reg-exito" style="display:none;text-align:center;padding:20px 0">
+      <div style="font-size:3rem;margin-bottom:16px">✦</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:10px;color:#E2006A">¡Bienvenida!</h2>
+      <p id="reg-exito-msg" style="font-size:.9rem;color:#555;line-height:1.6;margin-bottom:24px"></p>
+      <button onclick="cerrarModal('modal-registro')" style="background:#E2006A;color:#fff;border:none;padding:13px 32px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Explorar Tienda</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#141414;color:#fff;padding:13px 24px;font-size:.75rem;font-weight:600;letter-spacing:.08em;z-index:2000;transition:transform .35s cubic-bezier(.4,0,.2,1);white-space:nowrap;pointer-events:none"></div>
+
+<script>
+// ── Estado ──
+let carrito = [];
+let productoActual = {};
+let cantidadActual = 1;
+let usuarioActual = JSON.parse(localStorage.getItem('ireti_user') || 'null');
+
+// ── Actualizar nav ──
+function actualizarNav(){
+  const cartBtn = document.querySelector('.nav-cart');
+  const total = carrito.reduce((s,i)=>s+i.cant,0);
+  cartBtn.textContent = `Carrito (${total})`;
+  const ingresar = document.getElementById('btn-ingresar');
+  if(ingresar){
+    ingresar.textContent = usuarioActual ? usuarioActual.nombre.split(' ')[0] : 'Ingresar';
+  }
+}
+
+// ── Toast ──
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(()=>{ t.style.transform = 'translateX(-50%) translateY(80px)'; }, 2500);
+}
+
+// ── Modales ──
+function abrirModal(id){
+  const m = document.getElementById(id);
+  m.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function cerrarModal(id){
+  document.getElementById(id).style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('[id^="modal-"]').forEach(m=>{
+  m.addEventListener('click', e=>{ if(e.target===m) cerrarModal(m.id); });
+});
+
+// ── Modal Producto ──
+function abrirProducto(img, nombre, desc, precio, origen){
+  productoActual = {img, nombre, desc, precio, origen};
+  cantidadActual = 1;
+  document.getElementById('mp-img').src = img;
+  document.getElementById('mp-img').alt = nombre;
+  document.getElementById('mp-nombre').textContent = nombre;
+  document.getElementById('mp-desc').textContent = desc;
+  document.getElementById('mp-precio').textContent = precio;
+  document.getElementById('mp-origen').textContent = origen;
+  document.getElementById('mp-cant').textContent = 1;
+  abrirModal('modal-prod');
+}
+function cambiarCantidad(d){
+  cantidadActual = Math.max(1, cantidadActual + d);
+  document.getElementById('mp-cant').textContent = cantidadActual;
+}
+function agregarAlCarrito(){
+  const existente = carrito.find(i=>i.nombre===productoActual.nombre);
+  if(existente){ existente.cant += cantidadActual; }
+  else { carrito.push({...productoActual, cant: cantidadActual}); }
+  actualizarNav();
+  cerrarModal('modal-prod');
+  toast(`✦ ${productoActual.nombre} añadido al carrito`);
+}
+
+// ── Modal Carrito ──
+function abrirCarrito(){
+  renderCarrito();
+  abrirModal('modal-carrito');
+}
+function renderCarrito(){
+  const cont = document.getElementById('carrito-items');
+  const vacio = document.getElementById('carrito-vacio');
+  const totalWrap = document.getElementById('carrito-total-wrap');
+  cont.innerHTML = '';
+  if(carrito.length===0){ vacio.style.display='block'; totalWrap.style.display='none'; return; }
+  vacio.style.display='none'; totalWrap.style.display='block';
+  let total = 0;
+  carrito.forEach((item, idx)=>{
+    const precio = parseInt(item.precio.replace(/\D/g,''));
+    total += precio * item.cant;
+    const div = document.createElement('div');
+    div.style.cssText = 'display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid #f0f0f0';
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.nombre}" style="width:70px;height:90px;object-fit:cover"/>
+      <div>
+        <p style="font-size:.65rem;color:#E2006A;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px">${item.origen}</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:600;margin-bottom:6px">${item.nombre}</p>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button onclick="cambiarCantidadCarrito(${idx},-1)" style="width:24px;height:24px;border:1px solid #ddd;background:none;cursor:pointer;font-size:.9rem">−</button>
+          <span style="font-size:.85rem;font-weight:600">${item.cant}</span>
+          <button onclick="cambiarCantidadCarrito(${idx},1)" style="width:24px;height:24px;border:1px solid #ddd;background:none;cursor:pointer;font-size:.9rem">+</button>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#6B1C3E;margin-bottom:6px">$${(precio*item.cant).toLocaleString()} MXN</p>
+        <button onclick="eliminarDelCarrito(${idx})" style="font-size:.65rem;color:#999;background:none;border:none;cursor:pointer;text-decoration:underline">Eliminar</button>
+      </div>`;
+    cont.appendChild(div);
+  });
+  document.getElementById('carrito-total').textContent = `$${total.toLocaleString()} MXN`;
+}
+function cambiarCantidadCarrito(idx, d){
+  carrito[idx].cant = Math.max(1, carrito[idx].cant + d);
+  actualizarNav(); renderCarrito();
+}
+function eliminarDelCarrito(idx){
+  carrito.splice(idx,1);
+  actualizarNav(); renderCarrito();
+}
+
+// ── Registro / Login ──
+function mostrarRegistro(){ document.getElementById('reg-form-wrap').style.display='block'; document.getElementById('reg-login-wrap').style.display='none'; document.getElementById('reg-exito').style.display='none'; }
+function mostrarLogin(){ document.getElementById('reg-form-wrap').style.display='none'; document.getElementById('reg-login-wrap').style.display='block'; document.getElementById('reg-exito').style.display='none'; }
+
+function registrarse(){
+  const nombre = document.getElementById('reg-nombre').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const err = document.getElementById('reg-error');
+  if(!nombre||!email||!pass){ err.textContent='Por favor llena todos los campos.'; err.style.display='block'; return; }
+  if(!/\S+@\S+\.\S+/.test(email)){ err.textContent='Ingresa un correo válido.'; err.style.display='block'; return; }
+  if(pass.length<6){ err.textContent='La contraseña debe tener al menos 6 caracteres.'; err.style.display='block'; return; }
+  err.style.display='none';
+  const users = JSON.parse(localStorage.getItem('ireti_users')||'[]');
+  if(users.find(u=>u.email===email)){ err.textContent='Este correo ya está registrado.'; err.style.display='block'; return; }
+  const user = {nombre, email, pass};
+  users.push(user);
+  localStorage.setItem('ireti_users', JSON.stringify(users));
+  usuarioActual = {nombre, email};
+  localStorage.setItem('ireti_user', JSON.stringify(usuarioActual));
+  document.getElementById('reg-form-wrap').style.display='none';
+  document.getElementById('reg-exito').style.display='block';
+  document.getElementById('reg-exito-msg').textContent = `Hola ${nombre.split(' ')[0]}, tu cuenta fue creada con éxito. Ya puedes disfrutar de todos los beneficios IRETI.`;
+  actualizarNav();
+}
+
+function iniciarSesion(){
+  const email = document.getElementById('log-email').value.trim();
+  const pass = document.getElementById('log-pass').value;
+  const err = document.getElementById('log-error');
+  if(!email||!pass){ err.textContent='Por favor llena todos los campos.'; err.style.display='block'; return; }
+  const users = JSON.parse(localStorage.getItem('ireti_users')||'[]');
+  const user = users.find(u=>u.email===email && u.pass===pass);
+  if(!user){ err.textContent='Correo o contraseña incorrectos.'; err.style.display='block'; return; }
+  err.style.display='none';
+  usuarioActual = {nombre: user.nombre, email: user.email};
+  localStorage.setItem('ireti_user', JSON.stringify(usuarioActual));
+  document.getElementById('reg-login-wrap').style.display='none';
+  document.getElementById('reg-exito').style.display='block';
+  document.getElementById('reg-exito-msg').textContent = `Bienvenida de vuelta, ${user.nombre.split(' ')[0]}. Nos alegra verte de nuevo.`;
+  actualizarNav();
+}
+
+// ── Registro desde Newsletter ──
+function registrarDesdeNewsletter(){
+  const nombre = document.getElementById('nl-nombre').value.trim();
+  const email = document.getElementById('nl-email').value.trim();
+  const pass = document.getElementById('nl-pass').value;
+  const err = document.getElementById('nl-error');
+  if(!nombre||!email||!pass){ err.textContent='Por favor llena todos los campos.'; err.style.display='block'; return; }
+  if(!/\S+@\S+\.\S+/.test(email)){ err.textContent='Ingresa un correo electrónico válido.'; err.style.display='block'; return; }
+  if(pass.length<6){ err.textContent='La contraseña debe tener al menos 6 caracteres.'; err.style.display='block'; return; }
+  err.style.display='none';
+  const users = JSON.parse(localStorage.getItem('ireti_users')||'[]');
+  if(users.find(u=>u.email===email)){ err.textContent='Este correo ya está registrado. Inicia sesión.'; err.style.display='block'; return; }
+  const user = {nombre, email, pass};
+  users.push(user);
+  localStorage.setItem('ireti_users', JSON.stringify(users));
+  usuarioActual = {nombre, email};
+  localStorage.setItem('ireti_user', JSON.stringify(usuarioActual));
+  document.getElementById('nl-form-wrap').style.display='none';
+  document.getElementById('nl-exito').style.display='block';
+  document.getElementById('nl-exito-msg').textContent = `¡Bienvenida, ${nombre.split(' ')[0]}! Tu cuenta fue creada y ya estás suscrita a novedades IRETI.`;
+  actualizarNav();
+}
+
+// ── Click en botón Ingresar del nav ──
+const btnIngresar = document.querySelector('.nav-right a[href="#"]:not(.nav-cart)');
+if(btnIngresar){
+  btnIngresar.id = 'btn-ingresar';
+  btnIngresar.addEventListener('click', e=>{
+    e.preventDefault();
+    if(usuarioActual){ toast(`✦ Sesión activa: ${usuarioActual.nombre}`); return; }
+    mostrarRegistro();
+    abrirModal('modal-registro');
+  });
+}
+
+// ── Click en botón Carrito del nav ──
+document.querySelector('.nav-cart').addEventListener('click', e=>{ e.preventDefault(); abrirCarrito(); });
+
+// ── Hacer tarjetas de producto clickeables ──
+document.querySelectorAll('.pc').forEach(card=>{
+  const img = card.querySelector('img')?.src || '';
+  const nombre = card.querySelector('h4')?.textContent || '';
+  const desc = card.querySelector('.pd')?.textContent || '';
+  const precio = card.querySelector('.pp')?.textContent || '';
+  const origen = card.querySelector('.po')?.textContent || '';
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', ()=> abrirProducto(img, nombre, desc, precio, origen));
+});
+
+// ── Init ──
+actualizarNav();
+</script>
+
+</body>
+</html>
